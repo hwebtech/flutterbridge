@@ -1,0 +1,16 @@
+# Dart/Flutter
+.dart_tool/
+.packages
+pubspec.lock
+build/
+.pub-cache/
+.pub/
+
+# VS Code Extension (TypeScript)
+extension/node_modules/
+extension/out/
+extension/*.vsix
+
+# OS
+.DS_Store
+Thumbs.db

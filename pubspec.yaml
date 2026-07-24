@@ -1,6 +1,6 @@
 name: flutterbridge
 description: Build, sign and deploy Flutter iOS apps from Windows without a local Mac.
-version: 1.0.0
+version: 1.0.1
 homepage: https://github.com/hwebtech/flutterbridge
 repository: https://github.com/hwebtech/flutterbridge
 issue_tracker: https://github.com/hwebtech/flutterbridge/issues

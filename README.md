@@ -29,7 +29,7 @@ FlutterBridge is distributed as a VS Code Extension.
 2. Open VS Code.
 3. Go to the **Extensions** tab (`Ctrl+Shift+X`).
 4. Click the `...` menu in the top right and select **Install from VSIX...**.
-5. Select the downloaded `flutterbridge-1.0.0.vsix` file.
+5. Select the downloaded `flutterbridge-1.0.1.vsix` file.
 
 Once installed, the extension will automatically install the FlutterBridge Dart CLI, GitHub CLI, and iOS build tools in the background the first time you use it!
 

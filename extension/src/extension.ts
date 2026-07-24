@@ -54,9 +54,9 @@ export function activate(context: vscode.ExtensionContext) {
 }
 
 function detectAndAttachDebugger(workspaceRoot: string) {
-    // We launch a hidden listener that waits for the hot reload proxy to be established.
-    // In a production extension, we'd listen directly to the flutterbridge child process output.
-    const process = child_process.spawn('flutterbridge', ['run'], { cwd: workspaceRoot });
+    // Start the Dart orchestrator process directly via dart pub global run
+    // This bypasses the need for the user's PATH to contain the pub cache
+    const process = child_process.spawn('dart', ['pub', 'global', 'run', 'flutterbridge', 'run'], { cwd: workspaceRoot });
     
     process.stdout.on('data', (data: any) => {
         const text = data.toString();
@@ -92,8 +92,8 @@ async function ensureFlutterBridgeInstalled(workspaceRoot: string, context: vsco
         cancellable: false
     }, async (progress) => {
         try {
-            // Check if flutterbridge is already available
-            child_process.execSync('flutterbridge --version');
+            // Check if flutterbridge is already available via Dart
+            child_process.execSync('dart pub global run flutterbridge --version');
             return true;
         } catch (e) {
             progress.report({ message: "Installing FlutterBridge Core..." });
@@ -108,7 +108,7 @@ async function ensureFlutterBridgeInstalled(workspaceRoot: string, context: vsco
                 }
                 
                 // Verify installation
-                child_process.execSync('flutterbridge --version');
+                child_process.execSync('dart pub global run flutterbridge --version');
                 vscode.window.showInformationMessage("FlutterBridge Core installed successfully!");
                 return true;
             } catch (installErr) {

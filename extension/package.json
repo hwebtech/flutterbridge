@@ -2,7 +2,7 @@
   "name": "flutterbridge",
   "displayName": "FlutterBridge iOS Tools",
   "description": "Build, sign, and deploy Flutter iOS apps from Windows",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "publisher": "flutterbridge",
   "repository": {
     "type": "git",
